@@ -15,3 +15,4 @@ data/
 .vercel
 .DS_Store
 *.log
+.env*

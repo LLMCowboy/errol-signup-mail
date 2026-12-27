@@ -35,7 +35,9 @@ reason this works.
 ## How to start
 
 1. Open this folder in Claude Code.
-2. Say: "Read CLAUDE.md and set this up with me, step by step."
+2. Paste the first message from `docs/quickstart.pdf` ("Your first message
+   to Claude"). In short: read CLAUDE.md and docs/, go one step at a time,
+   never email anyone but me until I say "go live", never print a password.
 3. Have ready: a domain you control, a postal address for the email footer,
    the book club's day, time and link, and the CSV of the people who signed
    up before.

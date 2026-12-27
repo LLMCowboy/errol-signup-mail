@@ -81,7 +81,34 @@
   <li>About two hours, with your phone next to you to check the test emails.</li>
 </ul>
 
-<h2 class="pb">Dependencies</h2>
+<h2 class="pb">Your first message to Claude</h2>
+<p>Open the project folder in Claude Code (step 2 below gets you there), fill in the square brackets, and paste this as your first message. It tells Claude who you are, what to read, how to pace, and the two things it must never do.</p>
+<pre><code>I'm Errol. This folder is signup-mail, built for me by my friend Bennett: sign-up pages
+that email people the moment they submit, and a back office called the OS at /os.
+I am not a developer, so go slowly and plainly.
+
+Read CLAUDE.md and every file in docs/ before you do anything. Then guide me through
+the setup in CLAUDE.md one step at a time: tell me exactly what to click or paste,
+wait until I say "done", check that it worked, and only then move to the next step.
+When you need something from me, ask one question at a time.
+
+Two rules that never change: never send any email to anyone except my own address
+until I say the words "go live"; and never print a password or a key back to me.
+
+What I have ready:
+- domain: [yourdomain.com], registrar: [where you bought it]
+- postal address for the email footer: [address]
+- my email for tests and replies: [you@example.com]
+- book club: meets [day and time], at [link], first meeting [date]
+- how long I take to answer a one-on-one inquiry: [a few days]
+- the CSV of the 480 who signed up before: [data/book-club-signups.csv]
+- the people who wrote since: [data/recent.csv]
+- the OS password starts as Abraxas888! and I will change it in step 5
+
+Start with step 1 and tell me the first thing you need from me.</code></pre>
+<p class="small">Once set up, open the same folder any day and talk to it normally: "log Instagram at 104,200", "who signed up this week?", "did Jane get the welcome?", "make a three-step welcome for new followers and read it to me".</p>
+
+<h2>Dependencies</h2>
 <h3>On your computer</h3>
 <table>
   <tr><th style="width:24%">Tool</th><th style="width:18%">Version</th><th>How to get it</th></tr>
@@ -112,7 +139,7 @@
 <p class="small">Resend itself is used through its plain web API; there is no Resend package to install.</p>
 
 <h2 class="pb">The walk-through</h2>
-<p>Open the project folder in Claude Code and say: <em>"Read CLAUDE.md and set this up with me, step by step."</em> Claude follows the same order as below. For each step: what you do, what Claude does, and how you know it worked.</p>
+<p>Open the project folder in Claude Code and paste the message from "Your first message to Claude" above. Claude follows the same order as below. For each step: what you do, what Claude does, and how you know it worked.</p>
 
 <div class="step">
 <h3>1. Install the tools</h3>
@@ -167,7 +194,7 @@ claude</code></pre>
   <tr><td>UNSUB_SECRET, CRON_SECRET, ADMIN_SECRET</td><td>three long random strings Claude generates</td></tr>
   <tr><td>SEND_LIVE</td><td><code>false</code> until step 9</td></tr>
   <tr><td>TEST_RECIPIENTS</td><td>your real inbox</td></tr>
-  <tr><td>OWNER_PASSWORD</td><td>the password for your back office. Long. You type it into Vercel yourself; Claude never sees it.</td></tr>
+  <tr><td>OWNER_PASSWORD</td><td>the password for your back office. It starts as <code>Abraxas888!</code> (Bennett set it). Change it the first time you sit down: see "Changing your password" below. Type the new one into Vercel yourself; Claude never sees it.</td></tr>
   <tr><td>OWNER_TZ</td><td>your time zone for dates in the OS, e.g. <code>America/Denver</code> (optional)</td></tr>
 </table>
 <p class="done">Works when: Vercel shows a green deployment, the address opens a page with your name on it, and <code>/os</code> asks for your password and opens the OS.</p>
@@ -236,6 +263,14 @@ npm run broadcast -- --template reengage-book-club --campaign reengage-2027-01 -
   <tr><td>Email</td><td>Sequences: a list of templates with day delays; enrol by offer, tag or pasted emails; per step and per sequence: sent, delivered, opened, clicked, bounced, unsubscribed; pause and resume. Templates: edit subject and body in the browser, preview, send yourself a test. Broadcast results by campaign.</td><td>"Make a three-step welcome for new followers and read it to me" · "Enrol everyone tagged never-received, dry run first" · "What is the open rate on the make-good email?"</td></tr>
   <tr><td>Metrics</td><td>Instagram, YouTube, Substack, podcast, TikTok, email list: one number per day, with the change over 7 and 30 days and a trend line. Type them in once a week, or let the connectors pull YouTube (an API key) and Instagram (a Meta token, optional).</td><td>"Log Instagram at 104,200" · "How is YouTube doing since the Kybalion video?"</td></tr>
 </table>
+<h3>Changing your password</h3>
+<p>The OS starts with the password <code>Abraxas888!</code>. Change it the first time you sign in, and any time you think someone else has seen it:</p>
+<ol>
+  <li>vercel.com, your project, <strong>Settings</strong>, <strong>Environment Variables</strong>.</li>
+  <li>Find <code>OWNER_PASSWORD</code>, click <strong>Edit</strong>, type the new password (long; a sentence works), <strong>Save</strong>.</li>
+  <li><strong>Deployments</strong>, the top one, the three dots, <strong>Redeploy</strong>. The new password is live when the deployment shows Ready, about a minute. Everyone signed in is signed out.</li>
+</ol>
+<p class="small">Claude can walk you to the right screen, but you type the password. Do not paste it into the chat.</p>
 <p class="small">Rules the OS keeps regardless of who is at the keyboard: mail reaches only your test address until <code>SEND_LIVE</code> is true; one ledger row per intended email, so nothing goes twice; an unsubscribe, bounce or complaint stops all future mail to that address; every email carries your postal address and the unsubscribe link. Claude's own rules are in <code>CLAUDE.md</code> and <code>docs/</code>: it never sends to anyone but you without your word in the chat, never flips the gate, never adds a follow-up you did not ask for, and signs its notes and numbers as <em>claude</em>.</p>
 
 <h2>Day to day</h2>
