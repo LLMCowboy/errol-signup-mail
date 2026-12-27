@@ -25,7 +25,12 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
       .select('id,offer,source,created_at,contacts(id,email,name)')
       .order('created_at', { ascending: false })
       .limit(10)
-      .then((r) => (r.data ?? []) as Array<{ id: string; offer: string; source: string | null; created_at: string; contacts: { id: string; email: string; name: string | null } | null }>),
+      .then((r) =>
+        ((r.data ?? []) as unknown as Array<{ id: string; offer: string; source: string | null; created_at: string; contacts: { id: string; email: string; name: string | null } | { id: string; email: string; name: string | null }[] | null }>).map((s) => ({
+          ...s,
+          contacts: Array.isArray(s.contacts) ? (s.contacts[0] ?? null) : s.contacts,
+        })),
+      ),
     db().from('sends').select('*').in('status', ['failed', 'refused']).order('created_at', { ascending: false }).limit(5).then((r) => (r.data ?? []) as SendRow[]),
   ])
 
