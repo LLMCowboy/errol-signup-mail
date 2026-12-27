@@ -1,0 +1,33 @@
+{
+  "name": "signup-mail",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Sign-up form to instant welcome email, with light follow-ups, unsubscribe and bounce handling. Resend + Supabase + Next.js.",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "check": "node scripts/check-setup.mjs",
+    "test:send": "node scripts/send-test.mjs",
+    "import": "node scripts/import-contacts.mjs",
+    "broadcast": "node scripts/broadcast.mjs",
+    "stats": "node scripts/stats.mjs"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.58.0",
+    "marked": "^18.0.13",
+    "next": "^15.5.4",
+    "react": "^19.1.1",
+    "react-dom": "^19.1.1"
+  },
+  "devDependencies": {
+    "@types/node": "^24.5.2",
+    "@types/react": "^19.1.13",
+    "@types/react-dom": "^19.1.9",
+    "typescript": "^5.9.2"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

@@ -1,0 +1,17 @@
+node_modules/
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+
+.env
+.env.*
+!.env.example
+
+# Contact exports are other people's personal data. Never commit them.
+data/
+*.csv
+
+.vercel
+.DS_Store
+*.log
