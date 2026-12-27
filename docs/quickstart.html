@@ -54,7 +54,7 @@
   <li><strong>Only the follow-ups you choose.</strong> Right now: one reminder two days before the book club starts. Nothing for the other two.</li>
   <li><strong>Built-in manners.</strong> One-click unsubscribe on every email. Bounces and spam complaints remove an address on their own. Nobody is ever emailed twice by accident.</li>
   <li><strong>A way back for the 480.</strong> Load the list that never got your first email, send the make-good in daily batches, pick up where you left off.</li>
-  <li><strong>No dashboard to learn.</strong> Your Claude runs it with five commands and reads you the results.</li>
+  <li><strong>A back office, the OS.</strong> Behind a password at <code>/os</code>: every contact with notes, tags and a full timeline; email sequences with day delays and their open, click and bounce numbers; the email texts, editable in the browser; your follower and subscriber counts by day. Use it yourself, or hand any of it to your Claude: every screen is also a command.</li>
 </ul>
 
 <h2>What it costs</h2>
@@ -167,8 +167,10 @@ claude</code></pre>
   <tr><td>UNSUB_SECRET, CRON_SECRET, ADMIN_SECRET</td><td>three long random strings Claude generates</td></tr>
   <tr><td>SEND_LIVE</td><td><code>false</code> until step 9</td></tr>
   <tr><td>TEST_RECIPIENTS</td><td>your real inbox</td></tr>
+  <tr><td>OWNER_PASSWORD</td><td>the password for your back office. Long. You type it into Vercel yourself; Claude never sees it.</td></tr>
+  <tr><td>OWNER_TZ</td><td>your time zone for dates in the OS, e.g. <code>America/Denver</code> (optional)</td></tr>
 </table>
-<p class="done">Works when: Vercel shows a green deployment and the address opens a page with your name on it.</p>
+<p class="done">Works when: Vercel shows a green deployment, the address opens a page with your name on it, and <code>/login</code> takes your password and opens the OS.</p>
 </div>
 
 <div class="step">
@@ -182,7 +184,7 @@ claude</code></pre>
 <h3>7. Check</h3>
 <p class="who">Claude.</p>
 <pre><code>npm run check</code></pre>
-<p class="done">Works when: every line shows a tick except the optional ones, and the domain line says Verified.</p>
+<p class="done">Works when: every line shows a tick except the optional ones, and the domain line says Verified. Then open <code>/login</code>, sign in, and see the Dashboard with zeros: that is the right first sight.</p>
 </div>
 
 <div class="step">
@@ -225,9 +227,21 @@ npm run broadcast -- --template reengage-book-club --campaign reengage-2027-01 -
 <p class="done">Works when: <code>npm run stats</code> shows the sends and a bounce count well under 3 percent. If bounces climb, stop and look at the list.</p>
 </div>
 
+<h2 class="pb">The OS: your back office</h2>
+<p>Sign in at <code>https://&lt;your address&gt;/login</code> with the password from step 5. Four screens, and everything on them can also be done by your Claude from the project folder.</p>
+<table>
+  <tr><th style="width:18%">Screen</th><th>What is there</th><th style="width:34%">Ask your Claude</th></tr>
+  <tr><td>Dashboard</td><td>The week in numbers: new contacts, sign-ups per offer, emails sent and delivered, anything that failed, your four headline metrics. A button runs the dispatcher by hand.</td><td>"How did this week go?"</td></tr>
+  <tr><td>Contacts</td><td>Everyone who gave you an email. Search by name, email or handle; filter by tag; open a person to see notes, tags, every sign-up and every email with its delivery, open and click marks; stop or allow mail; send any template now; enrol in a sequence. Import a CSV.</td><td>"Did Jane get the welcome?" · "Add the three people from today's DMs, tag them warm" · "Note on Marcus: wants the audiobook link"</td></tr>
+  <tr><td>Email</td><td>Sequences: a list of templates with day delays; enrol by offer, tag or pasted emails; per step and per sequence: sent, delivered, opened, clicked, bounced, unsubscribed; pause and resume. Templates: edit subject and body in the browser, preview, send yourself a test. Broadcast results by campaign.</td><td>"Make a three-step welcome for new followers and read it to me" · "Enrol everyone tagged never-received, dry run first" · "What is the open rate on the make-good email?"</td></tr>
+  <tr><td>Metrics</td><td>Instagram, YouTube, Substack, podcast, TikTok, email list: one number per day, with the change over 7 and 30 days and a trend line. Type them in once a week, or let the connectors pull YouTube (an API key) and Instagram (a Meta token, optional).</td><td>"Log Instagram at 104,200" · "How is YouTube doing since the Kybalion video?"</td></tr>
+</table>
+<p class="small">Rules the OS keeps regardless of who is at the keyboard: mail reaches only your test address until <code>SEND_LIVE</code> is true; one ledger row per intended email, so nothing goes twice; an unsubscribe, bounce or complaint stops all future mail to that address; every email carries your postal address and the unsubscribe link. Claude's own rules are in <code>CLAUDE.md</code> and <code>docs/</code>: it never sends to anyone but you without your word in the chat, never flips the gate, never adds a follow-up you did not ask for, and signs its notes and numbers as <em>claude</em>.</p>
+
 <h2>Day to day</h2>
 <table>
   <tr><th style="width:44%">Command</th><th>What it does</th></tr>
+  <tr><td><code>node scripts/os.mjs &lt;resource&gt; &lt;verb&gt; --…</code></td><td>Everything the OS does, from the command line: contacts, metrics, sequences, templates, dispatch. The top of the file lists them.</td></tr>
   <tr><td><code>npm run stats</code></td><td>Counts, failures, delivery states. Add <code>-- --release</code> to push anything waiting.</td></tr>
   <tr><td><code>npm run test:send -- --template X --offer Y --to you</code></td><td>See any email as it will arrive, after an edit.</td></tr>
   <tr><td><code>npm run check</code></td><td>Is everything still in place.</td></tr>
