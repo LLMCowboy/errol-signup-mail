@@ -13,7 +13,7 @@ export async function isOwner(): Promise<boolean> {
 }
 
 export async function requireOwner(): Promise<void> {
-  if (!(await isOwner())) redirect('/login')
+  if (!(await isOwner())) redirect('/os')
 }
 
 /** One owner, one password, from the environment. Pick a long one. */

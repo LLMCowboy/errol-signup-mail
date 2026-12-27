@@ -2,14 +2,15 @@ import Link from 'next/link'
 import { site } from '@/config/site'
 import { dbConfigured } from '@/lib/db'
 import { env, isLive } from '@/lib/env'
-import { requireOwner } from '@/lib/os/auth'
+import { isOwner } from '@/lib/os/auth'
+import { LoginForm } from '@/app/os/login-form'
 
 export const dynamic = 'force-dynamic'
 
 const NEEDED = ['SUPABASE_URL', 'SUPABASE_SERVICE_ROLE_KEY', 'RESEND_API_KEY', 'MAIL_FROM', 'MAIL_REPLY_TO', 'POSTAL_ADDRESS', 'UNSUB_SECRET', 'ADMIN_SECRET', 'CRON_SECRET']
 
 export default async function OsLayout({ children }: { children: React.ReactNode }) {
-  await requireOwner()
+  if (!(await isOwner())) return <LoginForm />
   const live = isLive()
   if (!dbConfigured()) {
     const missing = NEEDED.filter((k) => !env(k))

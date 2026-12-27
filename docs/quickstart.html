@@ -170,7 +170,7 @@ claude</code></pre>
   <tr><td>OWNER_PASSWORD</td><td>the password for your back office. Long. You type it into Vercel yourself; Claude never sees it.</td></tr>
   <tr><td>OWNER_TZ</td><td>your time zone for dates in the OS, e.g. <code>America/Denver</code> (optional)</td></tr>
 </table>
-<p class="done">Works when: Vercel shows a green deployment, the address opens a page with your name on it, and <code>/login</code> takes your password and opens the OS.</p>
+<p class="done">Works when: Vercel shows a green deployment, the address opens a page with your name on it, and <code>/os</code> asks for your password and opens the OS.</p>
 </div>
 
 <div class="step">
@@ -184,7 +184,7 @@ claude</code></pre>
 <h3>7. Check</h3>
 <p class="who">Claude.</p>
 <pre><code>npm run check</code></pre>
-<p class="done">Works when: every line shows a tick except the optional ones, and the domain line says Verified. Then open <code>/login</code>, sign in, and see the Dashboard with zeros: that is the right first sight.</p>
+<p class="done">Works when: every line shows a tick except the optional ones, and the domain line says Verified. Then open <code>/os</code>, sign in, and see the Dashboard with zeros: that is the right first sight.</p>
 </div>
 
 <div class="step">
@@ -228,7 +228,7 @@ npm run broadcast -- --template reengage-book-club --campaign reengage-2027-01 -
 </div>
 
 <h2 class="pb">The OS: your back office</h2>
-<p>Sign in at <code>https://&lt;your address&gt;/login</code> with the password from step 5. Four screens, and everything on them can also be done by your Claude from the project folder.</p>
+<p>Open <code>https://&lt;your address&gt;/os</code> and sign in with the password from step 5; the OS and its sign-in are one address. Four screens, and everything on them can also be done by your Claude from the project folder.</p>
 <table>
   <tr><th style="width:18%">Screen</th><th>What is there</th><th style="width:34%">Ask your Claude</th></tr>
   <tr><td>Dashboard</td><td>The week in numbers: new contacts, sign-ups per offer, emails sent and delivered, anything that failed, your four headline metrics. A button runs the dispatcher by hand.</td><td>"How did this week go?"</td></tr>

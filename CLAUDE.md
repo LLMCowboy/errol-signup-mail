@@ -16,7 +16,7 @@ Read next, as needed: `docs/os-overview.md` (screens, data model, rules),
 - A Next.js app on Vercel. Public sign-up pages at `/join/<offer>` (book-club,
   mentorship, workshops). Linktree buttons point at them. A submit records the
   person in Supabase and sends the welcome at once through Resend.
-- **The OS** at `/os`, behind `/login` (one password, `OWNER_PASSWORD`):
+- **The OS** at `/os` (sign in right there with `OWNER_PASSWORD`):
   Dashboard, Contacts (CRM: search, tags, notes, timeline, import, mail
   on/off), Email (sequences with day delays, templates edited in the browser,
   broadcast results, the dispatcher), Metrics (followers, subscribers, list
@@ -126,7 +126,7 @@ scripts need nothing else.
     npm run check
 
 Reads `/api/health` on the deployed app and prints a checklist. Everything
-must show a tick except the optional items. Then open `/login` with him and
+must show a tick except the optional items. Then open `/os` with him, sign in, and
 confirm the OS loads (Dashboard with zeros is the right first sight).
 
 ## Step 6: test sends, to Errol only

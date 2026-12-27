@@ -7,6 +7,10 @@ const nextConfig: NextConfig = {
     '/api/**': ['./content/**/*'],
     '/**': ['./content/**/*'],
   },
+  async redirects() {
+    // The OS and its sign-in are one address.
+    return [{ source: '/login', destination: '/os', permanent: false }]
+  },
 }
 
 export default nextConfig

@@ -16,10 +16,10 @@ export async function POST(req: NextRequest) {
   if (!checkPassword(password)) {
     // A small, constant delay blunts guessing without needing state.
     await sleep(800)
-    return NextResponse.redirect(new URL(`/login?error=1&next=${encodeURIComponent(next)}`, req.url), 303)
+    return NextResponse.redirect(new URL(`${next}${next.includes('?') ? '&' : '?'}error=1`, req.url), 303)
   }
   const token = await makeSession()
-  if (!token) return NextResponse.redirect(new URL('/login?error=2', req.url), 303)
+  if (!token) return NextResponse.redirect(new URL('/os?error=2', req.url), 303)
 
   const res = NextResponse.redirect(new URL(next, req.url), 303)
   res.cookies.set(SESSION_COOKIE, token, {

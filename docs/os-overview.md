@@ -1,7 +1,7 @@
 # The OS: overview for Claude
 
-The OS is the owner's back office at `/os`, behind `/login` (one password,
-`OWNER_PASSWORD`). Everything on its screens is also reachable through the
+The OS is the owner's back office at `/os`. The same address shows the
+sign-in card until the owner enters `OWNER_PASSWORD`. Everything on its screens is also reachable through the
 admin API (`/api/admin/<action>`, bearer `ADMIN_SECRET`), which is what you
 use, through `scripts/os.mjs`. Both call the same functions in `lib/`, so the
 screen and the command never disagree.
