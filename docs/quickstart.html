@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>signup-mail Quickstart</title>
+<style>
+  @page { size: Letter; margin: 0.85in 0.85in 0.9in 0.85in; }
+  :root { --ink:#141414; --muted:#666; --line:#dcdcdc; --accent:#8a6d2f; --soft:#f6f2ea; }
+  html, body { margin:0; padding:0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 11pt; line-height: 1.5; color: var(--ink); }
+  h1, h2, h3 { font-family: Georgia, "Times New Roman", serif; font-weight: 400; color: var(--ink); }
+  h1 { font-size: 30pt; line-height: 1.15; margin: 0 0 6pt; }
+  h2 { font-size: 19pt; margin: 26pt 0 8pt; padding-top: 6pt; border-top: 1px solid var(--line); break-after: avoid; }
+  h3 { font-size: 13.5pt; margin: 18pt 0 4pt; break-after: avoid; }
+  p { margin: 0 0 8pt; }
+  .mark { font-size: 8.5pt; letter-spacing: .22em; text-transform: uppercase; color: var(--accent); font-weight: 600; margin: 0 0 18pt; }
+  .sub { font-size: 13pt; color: var(--muted); font-family: Georgia, serif; margin: 0 0 22pt; }
+  .meta { font-size: 9.5pt; color: var(--muted); margin-bottom: 26pt; }
+  ul, ol { margin: 0 0 10pt 20pt; padding: 0; }
+  li { margin: 0 0 4pt; }
+  li > ul { margin-top: 3pt; }
+  table { border-collapse: collapse; width: 100%; margin: 6pt 0 14pt; font-size: 10pt; break-inside: avoid; }
+  th, td { text-align: left; vertical-align: top; padding: 6pt 8pt; border-bottom: 1px solid var(--line); }
+  th { font-weight: 600; border-bottom: 2px solid var(--ink); }
+  code, .cmd { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 9.6pt; }
+  code { background: var(--soft); padding: 1pt 4pt; border-radius: 3px; }
+  pre { background: var(--soft); border-radius: 5px; padding: 9pt 11pt; margin: 6pt 0 12pt; white-space: pre-wrap; word-break: break-word; break-inside: avoid; }
+  pre code { background: none; padding: 0; }
+  .box { border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 4px; padding: 10pt 12pt; margin: 10pt 0 14pt; background: #fff; break-inside: avoid; }
+  .box p:last-child { margin-bottom: 0; }
+  .step { break-inside: avoid; margin: 0 0 12pt; }
+  .step h3 { margin-top: 14pt; }
+  .step .who { font-size: 9.5pt; color: var(--muted); margin: 0 0 4pt; }
+  .step .done { font-size: 10pt; margin: 4pt 0 0; padding-left: 12pt; border-left: 2px solid var(--line); color: #333; }
+  .check li { list-style: none; margin-left: -20pt; padding-left: 20pt; text-indent: -16pt; }
+  .check li::before { content: "\2610\00a0\00a0"; color: var(--accent); }
+  .small { font-size: 9.5pt; color: var(--muted); }
+  .pb { break-before: page; }
+  .two { columns: 2; column-gap: 24pt; }
+  .two p { break-inside: avoid; }
+</style>
+</head>
+<body>
+
+<p class="mark">signup-mail</p>
+<h1>Quickstart</h1>
+<p class="sub">From a tap on your Linktree to the right email in their inbox, within a minute. What you need, what it costs, and the walk-through your Claude will follow with you.</p>
+<p class="meta">For Errol. Prepared by Bennett, December 2026. Pairs with the repository <code>errol-signup-mail</code> and its <code>CLAUDE.md</code>.</p>
+
+<h2>What you get</h2>
+<ul>
+  <li><strong>A sign-up page for each thing you offer.</strong> Book club, one-on-one, classes. Your Linktree buttons point at them.</li>
+  <li><strong>The email goes out the moment they submit.</strong> From your own domain, with your inbox as the reply address, so replies come to you.</li>
+  <li><strong>Only the follow-ups you choose.</strong> Right now: one reminder two days before the book club starts. Nothing for the other two.</li>
+  <li><strong>Built-in manners.</strong> One-click unsubscribe on every email. Bounces and spam complaints remove an address on their own. Nobody is ever emailed twice by accident.</li>
+  <li><strong>A way back for the 480.</strong> Load the list that never got your first email, send the make-good in daily batches, pick up where you left off.</li>
+  <li><strong>No dashboard to learn.</strong> Your Claude runs it with five commands and reads you the results.</li>
+</ul>
+
+<h2>What it costs</h2>
+<table>
+  <tr><th style="width:22%">Service</th><th style="width:16%">Plan</th><th style="width:14%">Cost</th><th>What it is for</th></tr>
+  <tr><td>A domain</td><td>any registrar</td><td>about $12 a year</td><td>Email must come from a domain you own, never from a Gmail address through a tool. This is the single biggest reason the GMass send died.</td></tr>
+  <tr><td>Resend</td><td>Free</td><td>$0</td><td>Sends the email. 3,000 a month, 100 a day. Enough for daily use and for the 480 spread over five days. Pro is $20 a month if you ever need more.</td></tr>
+  <tr><td>Supabase</td><td>Free</td><td>$0</td><td>The database: who signed up, what was sent, who opted out.</td></tr>
+  <tr><td>Vercel</td><td>Hobby</td><td>$0</td><td>Hosts the pages. The free plan is meant for non-commercial use; since you sell mentorship, Pro ($20 a month) is the clean choice. Your call.</td></tr>
+  <tr><td>GitHub</td><td>Free</td><td>$0</td><td>Where the code lives. Bennett gives you access.</td></tr>
+  <tr><td>Claude Code</td><td>your plan</td><td>what you pay now</td><td>Does the setup with you and runs the commands afterwards.</td></tr>
+</table>
+<p class="small">Realistic total: the domain, and possibly Vercel Pro. Everything else stays on free plans at your size.</p>
+
+<h2>Before you start: have these ready</h2>
+<ul class="check">
+  <li>A domain you control, with access to its DNS settings (the registrar login). Buy one if needed.</li>
+  <li>A postal address for the bottom of every email. US law requires it in any email that promotes something. A PO box is fine.</li>
+  <li>Your real email address, for test sends and as the reply address.</li>
+  <li>The book club facts: day and time it meets, the link where it meets, the date of the first meeting.</li>
+  <li>How long you take to reply to a one-on-one inquiry, in your words ("a few days").</li>
+  <li>The list from the failed campaign as a CSV with an email column (export from GMass or your Google Sheet).</li>
+  <li>The people who wrote since, as a small CSV: <code>email,name</code>.</li>
+  <li>About two hours, with your phone next to you to check the test emails.</li>
+</ul>
+
+<h2 class="pb">Dependencies</h2>
+<h3>On your computer</h3>
+<table>
+  <tr><th style="width:24%">Tool</th><th style="width:18%">Version</th><th>How to get it</th></tr>
+  <tr><td>Node.js</td><td>22 LTS (20 or newer works)</td><td>nodejs.org, the LTS download. Brings <code>npm</code> with it.</td></tr>
+  <tr><td>Git</td><td>any recent</td><td>Mac: run <code>git --version</code> in Terminal and accept the prompt. Windows: git-scm.com.</td></tr>
+  <tr><td>Claude Code</td><td>current</td><td><code>npm install -g @anthropic-ai/claude-code</code>, then <code>claude</code> in the project folder.</td></tr>
+  <tr><td>A terminal</td><td></td><td>Terminal on Mac. Claude will type the commands; you mostly watch.</td></tr>
+</table>
+<h3>Accounts</h3>
+<table>
+  <tr><th style="width:24%">Account</th><th>Notes</th></tr>
+  <tr><td>GitHub</td><td>github.com. Send Bennett your username so he can add you to the repository.</td></tr>
+  <tr><td>Supabase</td><td>supabase.com. Sign in with GitHub to keep it simple.</td></tr>
+  <tr><td>Resend</td><td>resend.com. You will add your domain here and create one API key.</td></tr>
+  <tr><td>Vercel</td><td>vercel.com. Sign in with GitHub; it imports the repository directly.</td></tr>
+  <tr><td>Your registrar</td><td>Where the domain lives (Namecheap, Cloudflare, GoDaddy, Squarespace). You will add five or six DNS records there, copied from Resend.</td></tr>
+  <tr><td>Linktree</td><td>You already have it. You will change where three buttons point.</td></tr>
+</table>
+<h3>Inside the project</h3>
+<p>Installed automatically by <code>npm install</code>; listed so nothing is a mystery.</p>
+<table>
+  <tr><th style="width:30%">Package</th><th style="width:16%">Version</th><th>Role</th></tr>
+  <tr><td>next, react, react-dom</td><td>15.5 / 19.1</td><td>The pages and the small API behind them.</td></tr>
+  <tr><td>@supabase/supabase-js</td><td>2.58</td><td>Talks to the database.</td></tr>
+  <tr><td>marked</td><td>18</td><td>Turns the markdown emails into HTML.</td></tr>
+  <tr><td>typescript</td><td>5.9</td><td>Checks the code. Development only.</td></tr>
+</table>
+<p class="small">Resend itself is used through its plain web API; there is no Resend package to install.</p>
+
+<h2 class="pb">The walk-through</h2>
+<p>Open the project folder in Claude Code and say: <em>"Read CLAUDE.md and set this up with me, step by step."</em> Claude follows the same order as below. For each step: what you do, what Claude does, and how you know it worked.</p>
+
+<div class="step">
+<h3>1. Install the tools</h3>
+<p class="who">You, about 15 minutes.</p>
+<p>Node.js from nodejs.org, then in Terminal: <code>npm install -g @anthropic-ai/claude-code</code>.</p>
+<p class="done">Works when: <code>node --version</code> prints v22 or similar and <code>claude</code> starts.</p>
+</div>
+
+<div class="step">
+<h3>2. Get the code</h3>
+<p class="who">You accept the GitHub invitation; Claude clones.</p>
+<pre><code>git clone https://github.com/&lt;owner&gt;/errol-signup-mail.git
+cd errol-signup-mail
+npm install
+claude</code></pre>
+<p class="done">Works when: <code>npm install</code> finishes without red text and Claude opens in the folder.</p>
+</div>
+
+<div class="step">
+<h3>3. The database (Supabase)</h3>
+<p class="who">You create the project and run one file; Claude tells you where to click.</p>
+<p>New project, any region near you. Then <strong>SQL Editor, New query</strong>, paste the whole of <code>supabase/schema.sql</code>, Run. Then <strong>Project Settings, API</strong>: copy the Project URL and the <code>service_role</code> key into your notes for step 5.</p>
+<p class="done">Works when: the Table Editor shows five tables: contacts, signups, sends, suppressions, events.</p>
+</div>
+
+<div class="step">
+<h3>4. Sending (Resend) and your domain's DNS</h3>
+<p class="who">You, with Claude reading the records back to you. The one step that can take an hour because DNS is slow.</p>
+<ol>
+  <li>Resend, <strong>Domains, Add domain</strong>: enter <code>mail.yourdomain.com</code> (a subdomain, so your main domain's reputation is never at stake).</li>
+  <li>Resend shows a short list of DNS records (DKIM, SPF, an MX for bounces). At your registrar, add each one exactly as shown. Names and values copy-paste; no spaces.</li>
+  <li>Add one more record yourself: type TXT, name <code>_dmarc.mail</code> (some registrars want <code>_dmarc.mail.yourdomain.com</code>), value <code>v=DMARC1; p=none;</code>.</li>
+  <li>Back in Resend, click <strong>Verify</strong>. Pending can last from a minute to an hour.</li>
+  <li><strong>API Keys, Create</strong>: name <code>signup-mail</code>, permission Full access. Copy the key once; it is not shown again.</li>
+</ol>
+<p class="done">Works when: the domain shows <strong>Verified</strong> in Resend.</p>
+</div>
+
+<div class="step">
+<h3>5. Hosting (Vercel) and the settings</h3>
+<p class="who">You import and paste; Claude generates the three random secrets and reads you the list.</p>
+<p>Vercel, <strong>Add New, Project</strong>, import <code>errol-signup-mail</code> from GitHub. Before the first deploy, open <strong>Environment Variables</strong> and add the values below. Claude prepares the same list in a file called <code>.env.local</code> on your computer; that file never goes anywhere.</p>
+<table>
+  <tr><th style="width:34%">Setting</th><th>Value</th></tr>
+  <tr><td>RESEND_API_KEY</td><td>the key from step 4</td></tr>
+  <tr><td>MAIL_FROM</td><td><code>Errol &lt;hello@mail.yourdomain.com&gt;</code></td></tr>
+  <tr><td>MAIL_REPLY_TO</td><td>your real inbox</td></tr>
+  <tr><td>POSTAL_ADDRESS</td><td>the footer address</td></tr>
+  <tr><td>SITE_NAME</td><td>how your name appears on pages and emails</td></tr>
+  <tr><td>SITE_URL</td><td>the Vercel address once you have it (update after the first deploy)</td></tr>
+  <tr><td>SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY</td><td>from step 3</td></tr>
+  <tr><td>UNSUB_SECRET, CRON_SECRET, ADMIN_SECRET</td><td>three long random strings Claude generates</td></tr>
+  <tr><td>SEND_LIVE</td><td><code>false</code> until step 9</td></tr>
+  <tr><td>TEST_RECIPIENTS</td><td>your real inbox</td></tr>
+</table>
+<p class="done">Works when: Vercel shows a green deployment and the address opens a page with your name on it.</p>
+</div>
+
+<div class="step">
+<h3>6. Put your words in</h3>
+<p class="who">You decide; Claude edits and pushes.</p>
+<p>Claude reads you the three sign-up pages and the five emails and changes what you want. Five facts are in brackets and must be filled: meeting day and time, meeting link, first meeting date, your reply window for inquiries, and the footer address. The emails are in <code>content/emails/</code>; the page text and dates in <code>config/offers.ts</code>.</p>
+<p class="done">Works when: nothing in brackets remains, and Vercel has deployed the change.</p>
+</div>
+
+<div class="step">
+<h3>7. Check</h3>
+<p class="who">Claude.</p>
+<pre><code>npm run check</code></pre>
+<p class="done">Works when: every line shows a tick except the optional ones, and the domain line says Verified.</p>
+</div>
+
+<div class="step">
+<h3>8. Test emails, to you only</h3>
+<p class="who">Claude sends; you read them on your phone.</p>
+<pre><code>npm run test:send -- --template book-club-welcome --offer book-club --to you@example.com --name Errol</code></pre>
+<p>One per template (five in all). Then sign up on your own <code>/join/book-club</code> page with your address and watch the welcome arrive. Check three things: it is in the inbox, not spam; the links work; the unsubscribe link opens a confirmation page.</p>
+<p class="done">Works when: all five read right to you and the live sign-up lands within a minute.</p>
+</div>
+
+<div class="step">
+<h3>9. Go live</h3>
+<p class="who">You say go; Claude flips the switch.</p>
+<p>In Vercel set <code>SEND_LIVE</code> to <code>true</code> and redeploy. Claude runs <code>npm run stats -- --release</code>, which sends anything that was held during testing.</p>
+<p class="done">Works when: <code>npm run check</code> says the gate is OPEN.</p>
+</div>
+
+<div class="step">
+<h3>10. Linktree</h3>
+<p class="who">You.</p>
+<p>Point the buttons at <code>https://&lt;your address&gt;/join/book-club</code>, <code>/join/mentorship</code>, <code>/join/workshops</code>. Tap one from Instagram on your phone and sign up again. That is the real test.</p>
+</div>
+
+<div class="step">
+<h3>11. Bounce handling (two minutes, do not skip)</h3>
+<p class="who">You click; Claude pastes.</p>
+<p>Resend, <strong>Webhooks, Add endpoint</strong>: <code>https://&lt;your address&gt;/api/webhooks/resend</code>, all <code>email.*</code> events. Put its signing secret into Vercel as <code>RESEND_WEBHOOK_SECRET</code>, redeploy. From now on a bounced or complained address retires itself.</p>
+</div>
+
+<div class="step">
+<h3>12. The 25, then the 480</h3>
+<p class="who">You export and approve; Claude runs it.</p>
+<p>The 25 who wrote since get the normal welcome, one at a time:</p>
+<pre><code>npm run import -- data/recent.csv --offer book-club --source dm --tag recent --welcome</code></pre>
+<p>The 480 get the make-good email as a broadcast, 100 a day. A brand-new domain that sends 480 in an hour looks like spam; 100 a day for five days does not, and it is the free plan's daily limit anyway.</p>
+<pre><code>npm run import -- data/book-club-signups.csv --offer book-club --source gmass --tag never-received
+npm run broadcast -- --template reengage-book-club --campaign reengage-2027-01 --offer book-club --tag never-received
+npm run broadcast -- --template reengage-book-club --campaign reengage-2027-01 --offer book-club --tag never-received --live --max 100</code></pre>
+<p>The second line is a dry run: it tells you how many would get it and shows nothing to anyone. The third sends the first hundred. Tomorrow, the same line with <code>--max 150</code>, and so on. Nobody gets it twice; the campaign name keeps the ledger.</p>
+<p class="done">Works when: <code>npm run stats</code> shows the sends and a bounce count well under 3 percent. If bounces climb, stop and look at the list.</p>
+</div>
+
+<h2>Day to day</h2>
+<table>
+  <tr><th style="width:44%">Command</th><th>What it does</th></tr>
+  <tr><td><code>npm run stats</code></td><td>Counts, failures, delivery states. Add <code>-- --release</code> to push anything waiting.</td></tr>
+  <tr><td><code>npm run test:send -- --template X --offer Y --to you</code></td><td>See any email as it will arrive, after an edit.</td></tr>
+  <tr><td><code>npm run check</code></td><td>Is everything still in place.</td></tr>
+  <tr><td><code>npm run import</code> / <code>npm run broadcast</code></td><td>Lists in, one-off sends out. Dry by default.</td></tr>
+</table>
+
+<h2>Safety that is built in</h2>
+<ul>
+  <li><strong>The gate.</strong> Until you set <code>SEND_LIVE</code> to true, email can only reach your own address. Everything else waits and is released later; nothing is lost.</li>
+  <li><strong>Never twice.</strong> Every intended email has one ledger row with a unique key. A retry lands on the same row.</li>
+  <li><strong>Out means out.</strong> Unsubscribe is one click. Bounces and complaints remove an address automatically. A later sign-up by the same person is treated as a fresh yes.</li>
+  <li><strong>Few follow-ups.</strong> Adding one is a deliberate edit to one file, never a setting someone flips by accident.</li>
+  <li><strong>Secrets stay secret.</strong> Keys live in Vercel and in one local file that is never shared or committed. Claude is instructed not to print them.</li>
+</ul>
+
+<h2>If something goes wrong</h2>
+<table>
+  <tr><th style="width:30%">What you see</th><th style="width:30%">Usual cause</th><th>Fix</th></tr>
+  <tr><td>Test email lands in spam</td><td>A DNS record missing or mistyped; or the domain is minutes old</td><td>Resend's domain page shows which record failed. Fix it, verify again, send again. Drag one email to the inbox on your phone.</td></tr>
+  <tr><td><code>npm run check</code>: domain pending</td><td>DNS not propagated yet</td><td>Wait up to an hour. Then re-check the records letter by letter.</td></tr>
+  <tr><td><code>npm run check</code>: database error</td><td>schema.sql not run, or wrong key</td><td>Run the file again in the SQL editor; re-copy the <code>service_role</code> key.</td></tr>
+  <tr><td>Someone says nothing arrived</td><td>Typo in their address, or it is in their spam</td><td><code>npm run stats</code> shows their row and its status. Have them sign up again; the welcome re-sends.</td></tr>
+  <tr><td>Sends show <em>held</em></td><td>The gate is closed</td><td>Finish step 9, then <code>npm run stats -- --release</code>.</td></tr>
+  <tr><td>Sends show <em>refused</em></td><td>Address opted out or bounced before; or no postal address set</td><td>Respect the opt-out. If it was a typo, delete the row in the suppressions table and have them sign up again.</td></tr>
+  <tr><td>Broadcast stops at 100</td><td>Resend free plan daily limit</td><td>Continue tomorrow with the same command. Or upgrade Resend.</td></tr>
+</table>
+
+<h2>Words you will meet</h2>
+<div class="two">
+<p><strong>DNS.</strong> The phone book for your domain. Adding a record there tells the world who may send email for it.</p>
+<p><strong>DKIM, SPF, DMARC.</strong> Three DNS records that prove email from your domain is really yours. Gmail and Yahoo check all three; without them, spam folder.</p>
+<p><strong>Subdomain.</strong> <code>mail.yourdomain.com</code>. Email goes out from it so your main domain is never at risk.</p>
+<p><strong>API key.</strong> A long password that lets this app send through Resend. Treat it like a bank card number.</p>
+<p><strong>Environment variable.</strong> A named setting stored in Vercel, outside the code. All the keys and addresses live there.</p>
+<p><strong>Webhook.</strong> Resend calling the app back to say "that one bounced". Step 11.</p>
+<p><strong>Cron.</strong> A daily timer that lets the app tidy up: hand reminders to Resend, retry a failure. Already configured.</p>
+<p><strong>Broadcast.</strong> One email to a list, through the same safety checks as everything else.</p>
+<p><strong>Ledger.</strong> The <code>sends</code> table. Every email ever intended, one row each, with what happened to it.</p>
+</div>
+
+<p class="small" style="margin-top:28pt">The code and the full operating manual are in the repository: <code>README.md</code> for you, <code>CLAUDE.md</code> for your Claude. Built from the email system behind Cymatica's newsletter, cut down to what a one-person list needs.</p>
+
+</body>
+</html>
