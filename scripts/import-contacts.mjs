@@ -60,14 +60,14 @@ if (a.welcome) {
 }
 
 const totals = { total: 0, new_contacts: 0, existing_contacts: 0, new_signups: 0, invalid: 0, blocked: 0, invalid_rows: [] }
-for (let i = 0; i < people.length; i += 200) {
-  const batch = people.slice(i, i + 200)
+for (let i = 0; i < people.length; i += 50) {
+  const batch = people.slice(i, i + 50)
   const r = await api('import', { offer: a.offer, source: a.source ?? 'import', tags: a.tag ? [a.tag] : [], rows: batch })
   for (const k of Object.keys(totals)) {
     if (k === 'invalid_rows') totals.invalid_rows.push(...(r.invalid_rows ?? []))
     else totals[k] += r[k] ?? 0
   }
-  process.stdout.write(`  ${Math.min(i + 200, people.length)}/${people.length}\r`)
+  process.stdout.write(`  ${Math.min(i + 50, people.length)}/${people.length}\r`)
 }
 console.log(`\n  new contacts:       ${totals.new_contacts}`)
 console.log(`  already known:      ${totals.existing_contacts}`)

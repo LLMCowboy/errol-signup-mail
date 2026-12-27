@@ -39,8 +39,14 @@ export async function dispatch({ limit = 50 } = {}): Promise<DispatchResult> {
     'sends read',
   ) as SendRow[]
   out.scanned = rows.length
+  const started = Date.now()
 
   for (const r of rows) {
+    // Stay inside the function's time limit; whatever is left waits for the next run.
+    if (Date.now() - started > 45_000) {
+      out.detail.push('stopped at the time budget; the rest goes next run')
+      break
+    }
     const due = r.due_at ? new Date(r.due_at) : null
 
     // A reminder for something that has already happened is not sent late.
