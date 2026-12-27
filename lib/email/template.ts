@@ -1,5 +1,11 @@
-// Email templates are markdown files in content/emails/, with a small front
-// matter block:
+// Email templates come from two places, in this order:
+//
+//   1. the `templates` table, which the OS edits in the browser (and Claude
+//      edits through the admin API);
+//   2. the markdown files in content/emails/, which seed that table and remain
+//      the fallback for any key not in it.
+//
+// A file looks like:
 //
 //   ---
 //   subject: You're in. Here is everything for the book club.
@@ -8,21 +14,23 @@
 //   {{greeting}}
 //   ...
 //
-// Tokens look like {{first_name}}. The full list is in lib/email/vars.ts and
-// in CLAUDE.md. An unknown token is left in place on purpose, so a typo shows
-// up in the test send instead of silently disappearing.
+// Tokens look like {{first_name}}. The full list is in lib/email/vars.ts. An
+// unknown token is left in place on purpose, so a typo shows up in the test
+// send instead of silently disappearing.
 import fs from 'node:fs'
 import path from 'node:path'
 import { marked } from 'marked'
+import { db, dbConfigured, type TemplateRow } from '@/lib/db'
 import { plainText, wrapLetter } from '@/lib/email/letter'
 
 export type TemplateFile = { name: string; meta: Record<string, string>; body: string }
+export type ResolvedTemplate = { key: string; subject: string; preheader: string; body: string; source: 'db' | 'file'; updated_at?: string }
 export type Rendered = { subject: string; preheader: string; html: string; text: string }
 
 const NAME_RE = /^[a-z0-9][a-z0-9-]*$/
 const DIR = path.join(process.cwd(), 'content', 'emails')
 
-export function listTemplates(): string[] {
+export function listFileTemplates(): string[] {
   try {
     return fs
       .readdirSync(DIR)
@@ -53,16 +61,43 @@ export function parseFrontMatter(raw: string): { meta: Record<string, string>; b
   return { meta, body: raw.slice(m[0].length) }
 }
 
-export function loadTemplate(name: string): TemplateFile {
-  if (!isTemplateName(name)) throw new Error(`bad template name: ${String(name)}`)
-  const file = path.join(DIR, `${name}.md`)
+export function loadFileTemplate(name: string): TemplateFile | null {
+  if (!isTemplateName(name)) return null
   let raw: string
   try {
-    raw = fs.readFileSync(file, 'utf8')
+    raw = fs.readFileSync(path.join(DIR, `${name}.md`), 'utf8')
   } catch {
-    throw new Error(`template not found: content/emails/${name}.md`)
+    return null
   }
   return { name, ...parseFrontMatter(raw) }
+}
+
+/** Database first, file second, null when neither has it. */
+export async function resolveTemplate(name: string): Promise<ResolvedTemplate | null> {
+  if (!isTemplateName(name)) return null
+  if (dbConfigured()) {
+    const r = await db().from('templates').select('*').eq('key', name).maybeSingle()
+    if (r.error) throw new Error(`templates read: ${r.error.message}`)
+    const row = r.data as TemplateRow | null
+    if (row) return { key: row.key, subject: row.subject, preheader: row.preheader ?? '', body: row.body_md, source: 'db', updated_at: row.updated_at }
+  }
+  const f = loadFileTemplate(name)
+  if (!f) return null
+  return { key: name, subject: f.meta.subject ?? name, preheader: f.meta.preheader ?? '', body: f.body, source: 'file' }
+}
+
+/** Every key known: database rows plus files, with where each one currently comes from. */
+export async function listTemplates(): Promise<Array<{ key: string; source: 'db' | 'file'; subject: string; updated_at?: string }>> {
+  const out = new Map<string, { key: string; source: 'db' | 'file'; subject: string; updated_at?: string }>()
+  for (const key of listFileTemplates()) {
+    const f = loadFileTemplate(key)
+    out.set(key, { key, source: 'file', subject: f?.meta.subject ?? key })
+  }
+  if (dbConfigured()) {
+    const r = await db().from('templates').select('key,subject,updated_at').order('key')
+    if (!r.error) for (const row of (r.data ?? []) as Array<Pick<TemplateRow, 'key' | 'subject' | 'updated_at'>>) out.set(row.key, { key: row.key, source: 'db', subject: row.subject, updated_at: row.updated_at })
+  }
+  return [...out.values()].sort((a, b) => a.key.localeCompare(b.key))
 }
 
 const TOKEN_RE = /\{\{\s*([a-z0-9_]+)\s*\}\}/gi
@@ -87,10 +122,9 @@ function footerMarkdown(vars: Record<string, string>): string {
   return `${postal}${why} [Unsubscribe]({{unsubscribe_url}})`
 }
 
-export async function renderEmail(name: string, vars: Record<string, string>): Promise<Rendered> {
-  const t = loadTemplate(name)
-  const subject = substitute(t.meta.subject ?? name, vars).replace(/\s+/g, ' ').trim()
-  const preheader = substitute(t.meta.preheader ?? '', vars).trim()
+export async function renderParts(t: { subject: string; preheader: string; body: string }, vars: Record<string, string>): Promise<Rendered> {
+  const subject = substitute(t.subject, vars).replace(/\s+/g, ' ').trim()
+  const preheader = substitute(t.preheader, vars).trim()
   const bodyMd = substitute(t.body.trim(), vars)
   const footMd = substitute(footerMarkdown(vars), vars)
   const bodyHtml = await marked.parse(bodyMd)
@@ -98,4 +132,10 @@ export async function renderEmail(name: string, vars: Record<string, string>): P
   const html = wrapLetter(bodyHtml, footHtml, { preheader, wordmark: vars.site_name })
   const text = `${plainText(bodyMd)}\n\n--\n${plainText(footMd)}`
   return { subject, preheader, html, text }
+}
+
+export async function renderEmail(name: string, vars: Record<string, string>): Promise<Rendered> {
+  const t = await resolveTemplate(name)
+  if (!t) throw new Error(`template not found: ${name} (not in the templates table, no content/emails/${name}.md)`)
+  return renderParts(t, vars)
 }

@@ -33,6 +33,9 @@ export type SendArgs = {
   campaign?: string | null
   /** In the future: handed to Resend with scheduled_at (if within 30 days), else queued for the dispatcher. */
   scheduledAt?: Date | null
+  sequenceId?: string | null
+  enrollmentId?: string | null
+  stepNumber?: number | null
 }
 
 export type SendOutcome = {
@@ -73,6 +76,9 @@ export async function sendTemplate(a: SendArgs): Promise<SendOutcome> {
         status: 'queued',
         due_at: a.scheduledAt ? a.scheduledAt.toISOString() : null,
         vars: a.vars,
+        sequence_id: a.sequenceId ?? null,
+        enrollment_id: a.enrollmentId ?? null,
+        step_number: a.stepNumber ?? null,
       })
       .select('*')
       .single()

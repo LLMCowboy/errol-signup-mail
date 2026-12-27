@@ -18,7 +18,11 @@ a sign-up.
   address on their own. The same person is never emailed twice by mistake.
 - A re-engagement tool for a list that never got its email: import a CSV,
   send in daily batches, pick up where you left off.
-- No dashboard to learn. Claude runs it for you with five commands.
+- **The OS**, your back office at `/os` behind a password: contacts with
+  notes, tags and a full timeline; email sequences with day delays and their
+  open, click and bounce numbers; templates you edit in the browser; your
+  follower and subscriber counts by day. Use it yourself, or have Claude do
+  it: every screen is also a command.
 
 ## What it costs
 
@@ -44,10 +48,11 @@ to you first, and only then open it to the public.
 | What | Where |
 |---|---|
 | Offers, dates, links, button text | `config/offers.ts` |
-| The emails (markdown) | `content/emails/` |
+| The emails (seed copies; edit in the OS afterwards) | `content/emails/` |
 | The database, one file | `supabase/schema.sql` |
 | The commands Claude runs | `scripts/` |
-| The operating manual | `CLAUDE.md` |
+| The operating manual for Claude | `CLAUDE.md`, `docs/` |
+| The walkthrough for you | `docs/quickstart.pdf` |
 
 Built from the email system behind Cymatica's newsletter, cut down to what a
 one-person list needs.

@@ -12,8 +12,8 @@ import { env, isLive, testRecipients } from '@/lib/env'
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
 
-const REQUIRED = ['RESEND_API_KEY', 'MAIL_FROM', 'MAIL_REPLY_TO', 'POSTAL_ADDRESS', 'SITE_URL', 'SUPABASE_URL', 'SUPABASE_SERVICE_ROLE_KEY', 'UNSUB_SECRET', 'CRON_SECRET', 'ADMIN_SECRET']
-const OPTIONAL = ['RESEND_WEBHOOK_SECRET', 'MANYCHAT_SECRET', 'SITE_NAME', 'CONTACT_EMAIL']
+const REQUIRED = ['RESEND_API_KEY', 'MAIL_FROM', 'MAIL_REPLY_TO', 'POSTAL_ADDRESS', 'SITE_URL', 'SUPABASE_URL', 'SUPABASE_SERVICE_ROLE_KEY', 'UNSUB_SECRET', 'CRON_SECRET', 'ADMIN_SECRET', 'OWNER_PASSWORD']
+const OPTIONAL = ['RESEND_WEBHOOK_SECRET', 'MANYCHAT_SECRET', 'SITE_NAME', 'CONTACT_EMAIL', 'SESSION_SECRET', 'YOUTUBE_API_KEY', 'YOUTUBE_CHANNEL_ID', 'IG_USER_ID', 'IG_ACCESS_TOKEN']
 
 export async function GET() {
   const envState: Record<string, boolean> = {}
@@ -50,6 +50,7 @@ export async function GET() {
     domain,
     site_url: site.url(),
     offers: offerList().map((o) => ({ slug: o.slug, path: `/join/${o.slug}`, welcome: o.welcome, follow_ups: o.followUps.length, starts_on: o.startsOn ?? null })),
-    templates: listTemplates(),
+    templates: (await listTemplates().catch(() => [])).map((t) => `${t.key} (${t.source})`),
+    os: `${site.url()}/os`,
   })
 }

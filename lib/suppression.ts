@@ -63,3 +63,11 @@ export async function liftSuppression(emailIn: string): Promise<boolean> {
   if (del.error) throw new Error(`suppressions delete: ${del.error.message}`)
   return true
 }
+
+/** Owner override: remove a suppression of any source. Use with care; a bounce usually means the address is wrong. */
+export async function removeSuppression(emailIn: string): Promise<boolean> {
+  const email = normalizeEmail(emailIn)
+  const del = await db().from('suppressions').delete().eq('email', email).select('email')
+  if (del.error) throw new Error(`suppressions delete: ${del.error.message}`)
+  return (del.data ?? []).length > 0
+}

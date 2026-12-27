@@ -12,7 +12,7 @@ let problems = 0
 console.log(`\nsignup-mail at ${h.site_url}\n`)
 console.log('Settings')
 for (const [k, present] of Object.entries(h.env)) {
-  const required = h.missing !== undefined && !['RESEND_WEBHOOK_SECRET', 'MANYCHAT_SECRET', 'SITE_NAME', 'CONTACT_EMAIL'].includes(k)
+  const required = h.missing !== undefined && !['RESEND_WEBHOOK_SECRET', 'MANYCHAT_SECRET', 'SITE_NAME', 'CONTACT_EMAIL', 'SESSION_SECRET', 'YOUTUBE_API_KEY', 'YOUTUBE_CHANNEL_ID', 'IG_USER_ID', 'IG_ACCESS_TOKEN'].includes(k)
   console.log(`  ${ok(present)} ${k}${!present && !required ? '   (optional)' : ''}`)
   if (!present && required) problems++
 }
@@ -38,6 +38,7 @@ console.log('\nOffers')
 for (const o of h.offers) console.log(`  /join/${o.slug}  welcome=${o.welcome}  follow-ups=${o.follow_ups}${o.starts_on ? `  starts ${o.starts_on}` : ''}`)
 console.log('\nTemplates')
 console.log(`  ${h.templates.join(', ')}`)
+console.log(`\nThe OS: ${h.os}  (sign in with OWNER_PASSWORD)`)
 
 console.log(problems ? `\n✗ ${problems} thing(s) to fix before going live.\n` : '\n✓ Ready.\n')
 process.exit(problems ? 1 : 0)

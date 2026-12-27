@@ -4,9 +4,13 @@
 // anon key can read nothing. The service role bypasses RLS, which is why it
 // must never reach a browser: it is only ever read here, on the server.
 import { createClient, type SupabaseClient } from '@supabase/supabase-js'
-import { requireEnv } from '@/lib/env'
+import { env, requireEnv } from '@/lib/env'
 
 let client: SupabaseClient | null = null
+
+export function dbConfigured(): boolean {
+  return !!env('SUPABASE_URL') && !!env('SUPABASE_SERVICE_ROLE_KEY')
+}
 
 export function db(): SupabaseClient {
   if (!client) {
@@ -24,6 +28,17 @@ export type ContactRow = {
   first_name: string | null
   source: string | null
   ig_username: string | null
+  tags: string[]
+  about: string | null
+  created_at: string
+  updated_at?: string
+}
+
+export type ContactNoteRow = {
+  id: string
+  contact_id: string
+  body: string
+  author: string
   created_at: string
 }
 
@@ -38,7 +53,7 @@ export type SignupRow = {
 }
 
 export type SendStatus =
-  | 'queued'     // waiting for the daily dispatcher (follow-up more than 30 days out)
+  | 'queued'     // waiting for the daily dispatcher (follow-up more than 30 days out, or a sequence step not yet due)
   | 'held'       // the send gate is closed; released by /api/admin/release
   | 'scheduled'  // handed to Resend with a future scheduled_at
   | 'sent'       // handed to Resend for immediate delivery
@@ -46,7 +61,7 @@ export type SendStatus =
   | 'refused'    // we declined: suppressed address, missing postal address
   | 'cancelled'  // a scheduled send cancelled after an unsubscribe or bounce
 
-export type SendKind = 'welcome' | 'follow_up' | 'broadcast' | 'test'
+export type SendKind = 'welcome' | 'follow_up' | 'broadcast' | 'test' | 'sequence'
 
 export type SendRow = {
   id: string
@@ -66,7 +81,63 @@ export type SendRow = {
   error: string | null
   vars: Record<string, string> | null
   attempts: number
+  sequence_id: string | null
+  enrollment_id: string | null
+  step_number: number | null
+  opened_at: string | null
+  clicked_at: string | null
   sent_at: string | null
+  created_at: string
+}
+
+export type TemplateRow = {
+  key: string
+  subject: string
+  preheader: string | null
+  body_md: string
+  updated_by: string | null
+  created_at: string
+  updated_at: string
+}
+
+export type SequenceStatus = 'draft' | 'active' | 'paused' | 'archived'
+
+export type SequenceRow = {
+  id: string
+  key: string
+  name: string
+  description: string | null
+  status: SequenceStatus
+  created_at: string
+  updated_at: string
+}
+
+export type SequenceStepRow = {
+  id: string
+  sequence_id: string
+  step_number: number
+  template: string
+  delay_days: number
+}
+
+export type EnrollmentRow = {
+  id: string
+  sequence_id: string
+  contact_id: string
+  status: 'active' | 'completed' | 'stopped'
+  stopped_reason: string | null
+  started_at: string
+  completed_at: string | null
+}
+
+export type MetricRow = {
+  id: number
+  day: string
+  platform: string
+  metric: string
+  value: number
+  source: string
+  note: string | null
   created_at: string
 }
 

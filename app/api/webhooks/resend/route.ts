@@ -102,6 +102,13 @@ export async function POST(req: Request) {
     }
   }
 
+  // Engagement: first open and first click, kept on the ledger row.
+  if (messageId && (type === 'email.opened' || type === 'email.clicked')) {
+    const col = type === 'email.opened' ? 'opened_at' : 'clicked_at'
+    await db().from('sends').update({ [col]: occurredAt }).eq('provider_id', messageId).is(col, null)
+    result.engagement = col
+  }
+
   // Compliance: retire the address on a bounce or a complaint. Every bounce
   // class suppresses, transient included; a person can be restored by deleting
   // the row, sender reputation cannot.
